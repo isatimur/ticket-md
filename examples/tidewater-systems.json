@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/ticket-md.schema.json",
+  "name": "Tidewater Systems Conference",
+  "subtitle": "Two days on resilient infrastructure",
+  "organiser": "Tidewater Systems Guild",
+  "date": "2027-10-07",
+  "time": "09:00",
+  "doors": "08:15",
+  "timezone": "America/New_York",
+  "venue": "Pier 9 Exchange Hall",
+  "address": "9 Harbor Row, Port Ellery",
+  "currency": "USD",
+  "types": [
+    { "id": "attendee", "name": "Attendee", "price": 240, "colour": "#0b6e4f" },
+    { "id": "speaker", "name": "Speaker", "price": 0, "colour": "#f2a541" },
+    { "id": "crew", "name": "Crew", "price": 0, "colour": "#3d348b" }
+  ],
+  "terms": "Wear this pass at all times. Lost passes: front desk, Hall A.",
+  "attendees": "tidewater-systems.csv",
+  "seed": "tidewater-pier9-2027-b8",
+  "prefix": "TSC",
+  "theme": "conference",
+  "lang": "en-US"
+}

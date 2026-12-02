@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/ticket-md.schema.json",
+  "name": "The Night Tram Quartet",
+  "subtitle": "Live at Saltmarsh Hall · album launch",
+  "organiser": "Low Tide Records presents",
+  "date": "2027-05-14",
+  "time": "20:30",
+  "doors": "19:30",
+  "timezone": "Europe/London",
+  "venue": "Saltmarsh Hall",
+  "address": "4 Ferry Lane, Harwick",
+  "currency": "GBP",
+  "types": [
+    { "id": "standing", "name": "Standing", "price": 18, "colour": "#ff5a36" },
+    { "id": "balcony", "name": "Balcony", "price": 26, "colour": "#3a5bd9" }
+  ],
+  "terms": "One entry per code. No re-entry after 22:00. Ages 14+ with an adult.",
+  "attendees": "night-tram-quartet.csv",
+  "seed": "ntq-saltmarsh-2027-c41d",
+  "prefix": "NTQ",
+  "theme": "concert",
+  "lang": "en-GB"
+}

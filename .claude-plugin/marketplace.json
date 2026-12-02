@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "ticket-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Make numbered tickets with a unique QR code each, and a check-in list for the door. Install via /plugin marketplace add isatimur/ticket-md or npx skills add isatimur/ticket-md.",
+  "plugins": [
+    {
+      "name": "ticket-md",
+      "source": "./",
+      "description": "ticket-md skill: event and guest list → JSON → validate → theme previews → numbered QR tickets, check-in list and door page.",
+      "homepage": "https://isatimur.github.io/ticket-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="ticket-md">
+<meta name="robots" content="noindex">
+<title>Door check-in · Tidewater Systems Conference</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#101214;--panel:#191c20;--line:#2b3036;--ink:#f2f1ee;--muted:#9aa0a8;--ok:#1f9d61;--used:#e08a1e;--bad:#d9443f;--accent:#f2a541;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP","Noto Kufi Arabic",sans-serif;min-height:100vh}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+[dir=rtl] .kicker,[dir=rtl] h2{letter-spacing:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 48px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+.kicker{font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.1;margin-top:8px;letter-spacing:-.01em}
+.when{color:var(--muted);margin-top:4px}
+.tally{text-align:end;font-variant-numeric:tabular-nums}
+.tally b{font-size:34px;line-height:1}
+.tally span{color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+label{display:block;width:100%;color:var(--muted);font-size:14px}
+#code{flex:1 1 260px;min-width:0;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:16px 18px;font:600 22px/1.2 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;direction:ltr;text-transform:uppercase}
+#code:focus{border-color:var(--accent);outline:none}
+.btn{background:var(--accent);color:#141414;border:0;border-radius:12px;padding:0 24px;min-height:58px;font-weight:700;font-size:18px;cursor:pointer}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px}
+.ghost:hover{border-color:var(--muted)}
+#cam{margin-top:10px}
+video{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:12px;background:#000}
+.result{margin-top:20px;border-radius:16px;padding:22px;background:var(--panel);border:2px solid var(--line);min-height:120px;position:relative;overflow:hidden}
+.result::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:10px;background:var(--tc,transparent)}
+.result.is-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel))}
+.result.is-used{border-color:var(--used);background:color-mix(in srgb,var(--used) 16%,var(--panel))}
+.result.is-unknown{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--panel))}
+#r-title{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.is-ok #r-title{color:#7ee2a8}.is-used #r-title{color:#ffc272}.is-unknown #r-title{color:#ff8f8a}
+#r-name{font-size:22px;font-weight:700;margin-top:8px}
+#r-meta{color:var(--muted)}
+#r-code{font:500 14px/1.4 ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);margin-top:4px;direction:ltr;unicode-bidi:isolate}
+.result:not([class*=is-]) #r-title{color:var(--muted);font-size:18px;font-weight:500}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px;font-weight:600}
+ul{list-style:none}
+#recent li,#found li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+#recent li{justify-content:flex-start}
+.t-time{font:500 13px ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);flex:none}
+.t-meta{display:block;color:var(--muted);font-size:13px}
+#found li.is-used b{text-decoration:line-through;color:var(--muted)}
+.mini{background:transparent;border:1px solid var(--accent);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;flex:none}
+#q{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><p class="kicker">Door check-in</p><h1 dir="auto">Tidewater Systems Conference</h1><p class="when" dir="auto">Thu, Oct 7, 2027 · 09:00 AM EDT · Pier 9 Exchange Hall</p></div>
+<p class="tally"><b id="n-in">0</b> <span>of 9 in</span></p>
+</header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<form id="form" autocomplete="off">
+<label for="code">Type or paste a ticket code</label>
+<input id="code" name="code" autofocus autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TSC-8SB6-KD94-YZDT">
+<button class="btn" type="submit">Check in</button>
+</form>
+<button class="ghost" id="cam" type="button" hidden>Scan with camera</button>
+<video id="video" hidden playsinline muted></video>
+<section class="result" id="result" aria-live="assertive"><p id="r-title">Type or paste a ticket code</p><p id="r-name"></p><p id="r-meta"></p><p id="r-code"></p></section>
+<h2>Recent</h2>
+<ul id="recent"></ul>
+<h2><label for="q">Find by name or code</label></h2>
+<input id="q" type="search" autocomplete="off">
+<ul id="found"></ul>
+<div class="tools"><button class="ghost" id="undo" type="button">Undo last</button><button class="ghost" id="export" type="button">Export check-ins</button><button class="ghost" id="reset" type="button">Clear all check-ins</button></div>
+<p class="note">Check-ins are saved in this browser only. Use one device per door, or export and merge.</p>
+</div>
+<script type="application/json" id="data">{"key":"dcab0d1ac63d","lang":"en-US","prefix":"TSC","labels":{"admit":"Admit one","date":"Date","doors":"Doors","starts":"Starts","venue":"Venue","section":"Section","row":"Row","seat":"Seat","price":"Price","free":"Free","holder":"Name","ticket":"Ticket","no":"No.","keep":"Keep this stub","checkin":"Check-in list","code":"Code","type":"Type","total":"Total","tickets":"tickets","door":"Door check-in","enter":"Type or paste a ticket code","check":"Check in","scan":"Scan with camera","stop":"Stop camera","valid":"Welcome in","used":"Already checked in","unknown":"Not on this list","undo":"Undo last","exportCsv":"Export check-ins","reset":"Clear all check-ins","confirmReset":"Clear every check-in on this device?","search":"Find by name or code","inside":"in","of":"of","at":"at","recent":"Recent","printed":"Printed","storage":"Check-ins are saved in this browser only. Use one device per door, or export and merge."},"types":[{"name":"Speaker","colour":"#f2a541"},{"name":"Attendee","colour":"#0b6e4f"},{"name":"Crew","colour":"#3d348b"}],"tickets":[{"c":"TSCQENJ1P6S6K09","i":"QENJ1P6S","d":"TSC-QENJ-1P6S-6K09","n":"005","p":"Amara Nwosu","t":0,"s":""},{"c":"TSCBJ9A1WZQKQMX","i":"BJ9A1WZQ","d":"TSC-BJ9A-1WZQ-KQMX","n":"007","p":"Diego Fernández Ruiz","t":1,"s":""},{"c":"TSCJ8526CD8GG7N","i":"J8526CD8","d":"TSC-J852-6CD8-GG7N","n":"008","p":"Hannah Kowalczyk","t":2,"s":""},{"c":"TSCW64RTW9B26HE","i":"W64RTW9B","d":"TSC-W64R-TW9B-26HE","n":"006","p":"Kim, Seo-yeon","t":1,"s":""},{"c":"TSC5J5WWVNBQZB6","i":"5J5WWVNB","d":"TSC-5J5W-WVNB-QZB6","n":"002","p":"Marcus Oyelaran","t":1,"s":""},{"c":"TSC8SB6KD94YZDT","i":"8SB6KD94","d":"TSC-8SB6-KD94-YZDT","n":"001","p":"Priya Raghunathan","t":0,"s":""},{"c":"TSCCHWJRP8546BN","i":"CHWJRP85","d":"TSC-CHWJ-RP85-46BN","n":"003","p":"Sofia Lindqvist","t":1,"s":""},{"c":"TSCEBW9X0Y5ZAZ0","i":"EBW9X0Y5","d":"TSC-EBW9-X0Y5-ZAZ0","n":"004","p":"Tobias Brandt","t":2,"s":""},{"c":"TSCTF9WPMRPVWEN","i":"TF9WPMRP","d":"TSC-TF9W-PMRP-VWEN","n":"009","p":"Wen Jie Tan","t":1,"s":""}]}</script>
+<script>(function(){
+var D=JSON.parse(document.getElementById('data').textContent);var L=D.labels;
+var KEY='ticket-md:'+D.key;var used={};var undo=[];
+try{used=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){used={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(used));}catch(e){}}
+function norm(s){return String(s||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');}
+var byCode={},byId={};D.tickets.forEach(function(t){byCode[t.c]=t;byId[t.i]=t;});
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function clock(iso){var d=new Date(iso);return d.toLocaleTimeString(D.lang,{hour:'2-digit',minute:'2-digit'});}
+function find(raw){var f=norm(raw);if(!f)return null;return byCode[f]||byId[f]||byId[f.slice(D.prefix.length,D.prefix.length+8)]||null;}
+function count(){var n=0;for(var k in used)if(byCode[k])n++;$('n-in').textContent=n;$('bar').style.width=(D.tickets.length?n*100/D.tickets.length:0)+'%';}
+function describe(t){var b=[];b.push(D.types[t.t].name);if(t.s)b.push(t.s);b.push(L.no+' '+t.n);return b.join(' · ');}
+function show(state,title,t,extra){var r=$('result');r.className='result is-'+state;$('r-title').textContent=title;
+ $('r-name').textContent=t?(t.p||L.admit):'';$('r-meta').textContent=t?describe(t):'';$('r-code').textContent=extra||'';
+ if(t){r.style.setProperty('--tc',D.types[t.t].colour);}else{r.style.removeProperty('--tc');}
+ if(state!=='ok'&&navigator.vibrate)navigator.vibrate([90,60,90]);}
+function checkIn(raw,quiet){var t=find(raw);
+ if(!t){if(!quiet)show('unknown',L.unknown,null,String(raw).trim().slice(0,40));return 'unknown';}
+ if(used[t.c]){if(!quiet)show('used',L.used,t,(L.at?L.at+' ':'')+clock(used[t.c]));return 'used';}
+ used[t.c]=new Date().toISOString();undo.push(t.c);save();count();recent();
+ if(!quiet)show('ok',L.valid,t,t.d);return 'ok';}
+function recent(){var list=$('recent');list.textContent='';
+ Object.keys(used).filter(function(k){return byCode[k];}).sort(function(a,b){return used[b]<used[a]?-1:1;}).slice(0,8).forEach(function(k){var t=byCode[k];
+  var li=el('li');li.appendChild(el('span','t-time',clock(used[k])));var who=el('div');who.appendChild(el('b',null,t.p||L.admit));who.appendChild(el('span','t-meta',describe(t)));li.appendChild(who);list.appendChild(li);});
+ search();}
+function search(){var q=$('q').value.trim().toLowerCase();var out=$('found');out.textContent='';if(!q)return;var nq=norm(q);
+ D.tickets.filter(function(t){return (t.p&&t.p.toLowerCase().indexOf(q)>-1)||(nq&&t.c.indexOf(nq)>-1);}).slice(0,30).forEach(function(t){
+  var li=el('li',used[t.c]?'is-used':'');var who=el('div');who.appendChild(el('b',null,t.p||L.admit));who.appendChild(el('span','t-meta',describe(t)+' · '+t.d));li.appendChild(who);
+  if(used[t.c]){li.appendChild(el('span','t-time',clock(used[t.c])));}else{var b=el('button','mini',L.check);b.type='button';b.addEventListener('click',function(){checkIn(t.c);});li.appendChild(b);}
+  out.appendChild(li);});}
+$('form').addEventListener('submit',function(e){e.preventDefault();var v=$('code').value;if(!v.trim())return;checkIn(v);$('code').value='';$('code').focus();});
+$('code').addEventListener('paste',function(e){var text=(e.clipboardData||window.clipboardData).getData('text');var parts=text.split(/[\s,;]+/).filter(function(p){return norm(p).length>=8;});
+ if(parts.length<2)return;e.preventDefault();var tally={ok:0,used:0,unknown:0};parts.forEach(function(p){tally[checkIn(p,true)]++;});
+ show(tally.unknown||tally.used?'used':'ok',L.valid+': '+tally.ok,null,L.used+': '+tally.used+' · '+L.unknown+': '+tally.unknown);});
+$('q').addEventListener('input',search);
+$('undo').addEventListener('click',function(){var c=undo.pop();if(c){delete used[c];save();count();recent();show('used',L.undo,byCode[c],byCode[c].d);}});
+$('reset').addEventListener('click',function(){if(confirm(L.confirmReset)){used={};undo=[];save();count();recent();$('result').className='result';}});
+$('export').addEventListener('click',function(){var rows=[['number','code','name','type','seat','checked_in_at']];
+ D.tickets.forEach(function(t){if(used[t.c])rows.push([t.n,t.d,t.p,D.types[t.t].name,t.s,used[t.c]]);});
+ var csv=rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n')+'\n';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='checkins-'+D.key+'.csv';document.body.appendChild(a);a.click();a.remove();});
+if('BarcodeDetector' in window&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){var cam=$('cam');cam.hidden=false;var stream=null,timer=null,last='',lastAt=0;
+ cam.addEventListener('click',function(){if(stream){stop();return;}var det=new window.BarcodeDetector({formats:['qr_code']});
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){stream=s;var v=$('video');v.srcObject=s;v.hidden=false;v.play();cam.textContent=L.stop;
+   timer=setInterval(function(){det.detect(v).then(function(codes){if(!codes.length)return;var raw=codes[0].rawValue;var now=Date.now();if(raw===last&&now-lastAt<3000)return;last=raw;lastAt=now;checkIn(raw);}).catch(function(){});},250);
+  }).catch(function(err){show('unknown',L.scan,null,String(err&&err.message||err));});});
+ function stop(){clearInterval(timer);stream.getTracks().forEach(function(t){t.stop();});stream=null;$('video').hidden=true;cam.textContent=L.scan;}}
+count();recent();
+})();</script>
+</body>
+</html>

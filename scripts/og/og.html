@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket social preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&amp;family=Instrument+Sans:wght@500&amp;family=IBM+Plex+Mono:wght@600&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #16130f; color: #f3ece0; font-family: "Instrument Sans", system-ui, sans-serif; position: relative; }
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .name { font: 600 24px/1 "IBM Plex Mono", ui-monospace, monospace; color: #ffb627; letter-spacing: .04em; }
+  h1 { font: 900 104px/.86 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; }
+  p { font-size: 28px; line-height: 1.32; color: #b3a998; max-width: 520px; }
+  .tags { font: 600 18px/1 "IBM Plex Mono", ui-monospace, monospace; display: flex; gap: 14px; margin-top: 6px; }
+  .tags span { border: 2px solid #3a332a; padding: 9px 12px; border-radius: 4px; }
+  .t { position: absolute; width: 640px; border-radius: 10px; box-shadow: 0 26px 50px rgba(0,0,0,.6); }
+  .t1 { right: -40px; top: 40px; transform: rotate(5deg); }
+  .t2 { right: 10px; top: 215px; transform: rotate(-4deg); }
+  .t3 { right: -20px; top: 395px; transform: rotate(2deg); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">ticket-md</div>
+    <h1>Tickets with a QR code each</h1>
+    <p>Numbered tickets, a check-in list, and an offline page for the door.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+  <img class="t t1" src="../../site/shots/festival.jpg" alt="">
+  <img class="t t2" src="../../site/shots/cinema.jpg" alt="">
+  <img class="t t3" src="../../site/shots/concert.jpg" alt="">
+</body>
+</html>

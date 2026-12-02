@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "ticket-md",
+  "displayName": "Ticket",
+  "version": "0.1.0",
+  "description": "Make numbered tickets with a unique QR code each, and a check-in list for the door. Printable sheets with cut marks, one ticket per guest, an offline door page, five themes. Install: /plugin marketplace add isatimur/ticket-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/ticket-md/",
+  "repository": "https://github.com/isatimur/ticket-md",
+  "license": "MIT",
+  "keywords": ["tickets", "qr-code", "check-in", "event", "print", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

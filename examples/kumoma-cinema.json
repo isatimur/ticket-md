@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/ticket-md.schema.json",
+  "name": "海辺の時計屋",
+  "subtitle": "雲間座 夜の特別上映 · 35mmフィルム",
+  "organiser": "雲間座",
+  "date": "2027-11-20",
+  "time": "19:00",
+  "doors": "18:30",
+  "timezone": "Asia/Tokyo",
+  "venue": "雲間座 2番スクリーン",
+  "address": "架空市 雲間町 3-8",
+  "currency": "JPY",
+  "types": [
+    { "id": "ippan", "name": "一般", "price": 1800, "colour": "#f0b429" },
+    { "id": "gakusei", "name": "学生", "price": 1200, "colour": "#5ab4c5" }
+  ],
+  "terms": "上映開始後の入場はご遠慮ください。半券は退場まで保管してください。",
+  "attendees": [
+    { "name": "山田 花子", "type": "ippan", "row": "F", "seat": "12" },
+    { "name": "鈴木 健太", "type": "ippan", "row": "F", "seat": "13" },
+    { "name": "高橋 さくら", "type": "gakusei", "row": "G", "seat": "7" },
+    { "name": "中村 悠真", "type": "gakusei", "row": "G", "seat": "8" },
+    { "name": "小林 千尋", "type": "ippan", "row": "D", "seat": "4" }
+  ],
+  "seed": "kumoma-za-tokeiya-1120",
+  "prefix": "KMZ",
+  "theme": "cinema",
+  "lang": "ja"
+}

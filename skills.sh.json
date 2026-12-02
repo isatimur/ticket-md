@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Ticket",
+      "description": "Make numbered tickets with a unique QR code each, and a check-in list for the door.",
+      "skills": ["ticket-md"]
+    }
+  ]
+}

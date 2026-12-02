@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket · Make numbered tickets with a unique QR code each, and a check-in list for the door.</title>
+<meta name="description" content="Make numbered tickets with a unique QR code each, and a check-in list for the door. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/ticket-md/">
+<meta name="theme-color" content="#16130f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ticket">
+<meta property="og:description" content="Make numbered tickets with a unique QR code each, and a check-in list for the door.">
+<meta property="og:url" content="https://isatimur.github.io/ticket-md/">
+<meta property="og:image" content="https://isatimur.github.io/ticket-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ticket: numbered tickets with a QR code each, shown in the concert, cinema and festival themes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="ticket-md home"><span class="mark" aria-hidden="true"></span>ticket-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#door">The door</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/ticket-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Ticket · open-source agent skill</p>
+        <h1>Numbered tickets with a QR&nbsp;code each, and a list for the&nbsp;door.</h1>
+        <p class="lede">Give your agent the event and the guest list. You get printable sheets with cut marks, one ticket per guest, a check-in list, and a page for the door that works offline.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/night-tram-quartet/sheets.html">See a real sheet</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <a class="stub stub-1" href="examples/fieldsong-weekend/sheets.html"><img src="shots/festival.jpg" width="1424" height="530" alt="A festival wristband ticket for Fieldsong Weekend in teal, with a QR code on a white tab"></a>
+        <a class="stub stub-2" href="examples/kumoma-cinema/sheets.html"><img src="shots/cinema.jpg" width="1424" height="530" alt="A cinema ticket in Japanese on dark film stock with sprocket holes and a yellow stub"></a>
+        <a class="stub stub-3" href="examples/night-tram-quartet/sheets.html"><img src="shots/concert.jpg" width="1424" height="530" alt="A blue concert ticket for The Night Tram Quartet, balcony row B seat 12, with a white stub and QR code"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="perf" aria-hidden="true"></div>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no">01</span>
+          <h3>Tell your agent about the event</h3>
+          <p>The name, the date and time, the venue, the ticket types and prices. Add a guest list as a CSV file, or just say how many tickets you need.</p>
+        </li>
+        <li>
+          <span class="step-no">02</span>
+          <h3>Pick a look</h3>
+          <p>The agent shows your ticket in three themes side by side. You pick one. It checks every field before it renders.</p>
+        </li>
+        <li>
+          <span class="step-no">03</span>
+          <h3>Print, send, check in</h3>
+          <p>Print the sheets and cut along the marks, or send each guest their own ticket as a PDF. At the door, type or scan each code once.</p>
+        </li>
+      </ol>
+      <blockquote class="ask">“Make tickets for our album launch at Saltmarsh Hall on 14 May. Standing £18, balcony £26. The guest list is in guests.csv.”</blockquote>
+    </div>
+  </section>
+
+  <div class="perf" aria-hidden="true"></div>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes</h2>
+      <p class="section-lede">Every picture here is real output from the engine. Each theme has its own type and layout. The ticket type sets the colour.</p>
+      <div class="gallery">
+        <figure>
+          <a href="examples/night-tram-quartet/sheets.html"><img src="shots/concert.jpg" width="1424" height="530" loading="lazy" alt="Concert stub theme: colour-flooded ticket, huge condensed headline, white stub with the number set big"></a>
+          <figcaption><b>concert</b> Gig ticket. Colour-flooded stock, halftone sun, Anton headline, mono details.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/lamplighter-play/sheets.html"><img src="shots/theatre.jpg" width="1424" height="530" loading="lazy" alt="Theatre classic theme in Portuguese: tinted card, double frame, centred Bodoni title, row and seat on the stub"></a>
+          <figcaption><b>theatre</b> Box-office card. Tinted stock, engraved frame, Bodoni title, small capitals.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/fieldsong-weekend/sheets.html"><img src="shots/festival.jpg" width="1424" height="530" loading="lazy" alt="Festival wristband theme: woven teal band with size holes, wide rounded headline and a white snap tab"></a>
+          <figcaption><b>festival</b> Woven wristband. Colour fade, size holes, Unbounded type, snap tab.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/tidewater-systems/sheets.html"><img src="shots/conference.jpg" width="1424" height="530" loading="lazy" alt="Conference pass theme: a yellow band reading Speaker, the holder's name in large type, and a ruled grid of facts"></a>
+          <figcaption><b>conference</b> Badge on its side. Pass type on a colour band, the holder's name biggest.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/kumoma-cinema/sheets.html"><img src="shots/cinema.jpg" width="1424" height="530" loading="lazy" alt="Cinema theme in Japanese: dark film stock, sprocket holes, deco title and a bright yellow roll stub"></a>
+          <figcaption><b>cinema</b> Picture house. Film stock, sprocket holes, Limelight marquee title.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/oud-rooftop-evening/sheets.html"><img src="shots/arabic.jpg" width="1424" height="530" loading="lazy" alt="An Arabic theatre ticket laid out right to left, with the stub and QR code on the left"></a>
+          <figcaption><b>Any script</b> Arabic runs right to left, stub and all. Japanese, accents and long names fit.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="perf" aria-hidden="true"></div>
+
+  <section id="door" aria-labelledby="door-title">
+    <div class="wrap door-grid">
+      <div class="door-copy">
+        <h2 id="door-title">The door</h2>
+        <p class="section-lede">Every render also writes a check-in list to print and a door page to open on a phone or laptop. The door page needs no network and no app.</p>
+        <ul class="facts">
+          <li><b>Type, paste or scan.</b> Staff type a code, paste a batch, or scan the QR code where the browser can read barcodes. Each code checks in once.</li>
+          <li><b>Easy to read aloud.</b> Codes skip I, L, O and U, so <code>0</code> and <code>O</code> never get mixed up.</li>
+          <li><b>Reprint the same codes.</b> A seed you keep fixes every ticket ID, so a lost ticket prints again with the same code.</li>
+          <li><b>A check code, honestly.</b> With a secret, each code ends in four characters only you can make. A door app with the secret can spot a made-up code. It cannot stop a copy: the check-in list does that.</li>
+        </ul>
+      </div>
+      <div class="door-art">
+        <a class="phone" href="examples/night-tram-quartet/door.html"><img src="shots/door.jpg" width="840" height="1520" loading="lazy" alt="The door page on a phone: 3 of 10 in, a green Welcome in panel for Chiara Lombardi, balcony row B seat 12"></a>
+        <a class="paper-shot" href="examples/tidewater-systems/checkin-list.html"><img src="shots/list.jpg" width="1588" height="2246" loading="lazy" alt="The printed check-in list: names sorted A to Z with a tick box, type, seat and code"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="perf" aria-hidden="true"></div>
+
+  <section id="print" aria-labelledby="print-title">
+    <div class="wrap print-grid">
+      <a class="sheet-shot" href="examples/night-tram-quartet/sheets.html"><img src="shots/sheet.jpg" width="1588" height="2246" loading="lazy" alt="An A4 sheet with four concert tickets stacked, each with a perforated stub, and cut marks in the margins"></a>
+      <div>
+        <h2 id="print-title">Made for paper</h2>
+        <ul class="facts">
+          <li><b>Three to five a page.</b> A4 or US Letter, with cut marks for a guillotine and a perforated stub on every ticket.</li>
+          <li><b>One file per guest.</b> Each ticket also gets its own small page, ready to save as PDF and send.</li>
+          <li><b>Text that fits.</b> Long names shrink to fit. A print check proves every example on every paper.</li>
+          <li><b>Safe with any text.</b> Every name and line is escaped before it reaches the page.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="perf" aria-hidden="true"></div>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/ticket-md
+/plugin install ticket-md@ticket-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/ticket-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/ticket-md render event.json --attendees guests.csv</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+
+  <div class="perf" aria-hidden="true"></div>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Examples</h2>
+      <p class="section-lede">Six made-up events. Open the sheets, the check-in list or the door page; the door page works right here in your browser.</p>
+      <ul class="examples">
+        <li><span class="ex-name">The Night Tram Quartet</span><span class="ex-meta">concert · English · CSV guest list</span><span class="ex-links"><a href="examples/night-tram-quartet/sheets.html">Sheets</a><a href="examples/night-tram-quartet/checkin-list.html">List</a><a href="examples/night-tram-quartet/door.html">Door</a></span></li>
+        <li><span class="ex-name">A Última Noite do Faroleiro</span><span class="ex-meta">theatre · Portuguese · seated</span><span class="ex-links"><a href="examples/lamplighter-play/sheets.html">Sheets</a><a href="examples/lamplighter-play/checkin-list.html">List</a><a href="examples/lamplighter-play/door.html">Door</a></span></li>
+        <li><span class="ex-name">Fieldsong Weekend</span><span class="ex-meta">festival · unnamed tickets by count</span><span class="ex-links"><a href="examples/fieldsong-weekend/sheets.html">Sheets</a><a href="examples/fieldsong-weekend/checkin-list.html">List</a><a href="examples/fieldsong-weekend/door.html">Door</a></span></li>
+        <li><span class="ex-name">Tidewater Systems Conference</span><span class="ex-meta">conference · three pass types</span><span class="ex-links"><a href="examples/tidewater-systems/sheets.html">Sheets</a><a href="examples/tidewater-systems/checkin-list.html">List</a><a href="examples/tidewater-systems/door.html">Door</a></span></li>
+        <li><span class="ex-name" lang="ja">海辺の時計屋</span><span class="ex-meta">cinema · Japanese · seated</span><span class="ex-links"><a href="examples/kumoma-cinema/sheets.html">Sheets</a><a href="examples/kumoma-cinema/checkin-list.html">List</a><a href="examples/kumoma-cinema/door.html">Door</a></span></li>
+        <li><span class="ex-name" lang="ar" dir="rtl">أمسية العود على السطح</span><span class="ex-meta">theatre · Arabic · right to left</span><span class="ex-links"><a href="examples/oud-rooftop-evening/sheets.html">Sheets</a><a href="examples/oud-rooftop-evening/checkin-list.html">List</a><a href="examples/oud-rooftop-evening/door.html">Door</a></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark"><span class="mark" aria-hidden="true"></span>ticket-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/ticket-md">Source on GitHub</a>. The QR encoder comes from menu-md.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

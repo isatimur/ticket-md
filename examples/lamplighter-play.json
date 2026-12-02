@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/ticket-md.schema.json",
+  "name": "A Última Noite do Faroleiro",
+  "subtitle": "Uma peça em dois atos",
+  "organiser": "Companhia Maré Alta apresenta",
+  "date": "2027-03-19",
+  "time": "21:00",
+  "doors": "20:30",
+  "timezone": "Europe/Lisbon",
+  "venue": "Teatro da Cordoaria Velha",
+  "address": "Rua das Cordas 12, Vila do Cabo",
+  "currency": "EUR",
+  "types": [
+    { "id": "plateia", "name": "Plateia", "price": 22, "colour": "#9b1d3a" },
+    { "id": "balcao", "name": "Balcão", "price": 16, "colour": "#2f6b5a" }
+  ],
+  "terms": "Não é permitida a entrada depois do início. Guarde o bilhete até ao fim da sessão.",
+  "attendees": [
+    { "name": "Inês Carvalho", "type": "plateia", "row": "C", "seat": "7" },
+    { "name": "Tomás Almeida", "type": "plateia", "row": "C", "seat": "8" },
+    { "name": "Beatriz Fonseca", "type": "plateia", "row": "F", "seat": "14" },
+    { "name": "Rui Patrício Nunes", "type": "balcao", "row": "1", "seat": "3" },
+    { "name": "Marta Quintela", "type": "balcao", "row": "1", "seat": "4" },
+    { "name": "João Baptista Seixas", "type": "plateia", "row": "A", "seat": "1" },
+    { "name": "Leonor Vaz", "type": "balcao", "row": "2", "seat": "9" }
+  ],
+  "seed": "faroleiro-cordoaria-9e2",
+  "prefix": "FAR",
+  "theme": "theatre",
+  "lang": "pt"
+}

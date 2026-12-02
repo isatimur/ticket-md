@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/ticket-md.schema.json",
+  "name": "Fieldsong Weekend",
+  "subtitle": "Three days of folk, dub and dawn choirs",
+  "organiser": "Hollow Meadow Collective",
+  "date": "2027-07-23",
+  "time": "12:00",
+  "doors": "10:00",
+  "timezone": "Europe/London",
+  "venue": "Hollow Meadow Farm",
+  "address": "Brackenford Road, Upper Lydd",
+  "currency": "GBP",
+  "types": [
+    { "id": "weekend", "name": "Weekend", "price": 95, "colour": "#e2366b" },
+    { "id": "camping", "name": "Weekend + Camping", "price": 125, "colour": "#0f8f8a" }
+  ],
+  "terms": "Wristband must stay on all weekend. Not valid if cut or swapped.",
+  "count": { "weekend": 9, "camping": 5 },
+  "seed": "fieldsong-hollow-meadow-27",
+  "prefix": "FSW",
+  "theme": "festival",
+  "lang": "en-GB"
+}

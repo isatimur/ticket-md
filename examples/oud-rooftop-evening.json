@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/ticket-md.schema.json",
+  "name": "أمسية العود على السطح",
+  "subtitle": "تقاسيم وموشحات مع فرقة نسيم المساء",
+  "organiser": "دار النخيل للفنون تقدّم",
+  "date": "2027-04-09",
+  "time": "20:00",
+  "doors": "19:15",
+  "timezone": "Asia/Amman",
+  "venue": "سطح دار النخيل",
+  "address": "شارع الياسمين ٢٤، مدينة الواحة",
+  "currency": "JOD",
+  "types": [
+    { "id": "general", "name": "دخول عام", "price": 15, "colour": "#127c6b" },
+    { "id": "front", "name": "الصفوف الأمامية", "price": 40, "colour": "#b8862b" }
+  ],
+  "terms": "يُرجى الحضور قبل البداية بخمس عشرة دقيقة. التذكرة صالحة لدخول واحد فقط.",
+  "attendees": [
+    { "name": "ليلى حدّاد", "type": "front", "row": "١", "seat": "٤" },
+    { "name": "يوسف العمري", "type": "front", "row": "١", "seat": "٥" },
+    { "name": "سلمى الخطيب", "type": "general" },
+    { "name": "كريم النابلسي", "type": "general" },
+    { "name": "نور الهدى منصور", "type": "front", "row": "٢", "seat": "١" },
+    { "name": "Daniel Reyes", "type": "general" }
+  ],
+  "seed": "nakheel-rooftop-oud-0409",
+  "prefix": "NKH",
+  "theme": "theatre",
+  "lang": "ar"
+}
